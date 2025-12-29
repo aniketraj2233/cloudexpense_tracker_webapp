@@ -1,0 +1,80 @@
+# ============================================================================
+# 🔑 AZURE CREDENTIALS EXTRACTION - STEP BY STEP GUIDE
+# ============================================================================
+#
+# Your .env file has been updated with the correct Azure resource URLs.
+# Now you need to extract and add the actual credentials.
+#
+# Follow these steps:
+#
+# ============================================================================
+# STEP 1: Get Cosmos DB Primary Key
+# ============================================================================
+#
+# 1. Go to Azure Portal: https://portal.azure.com
+# 2. Search for "expensecosmsodb123" (Cosmos DB account)
+# 3. Click on it
+# 4. In the left menu, click "Keys"
+# 5. Copy the value of "PRIMARY KEY"
+# 6. Replace "YOUR_COSMOS_DB_PRIMARY_KEY_HERE" in .env with this value
+#
+# ============================================================================
+# STEP 2: Get Storage Account Connection String
+# ============================================================================
+#
+# 1. Go to Azure Portal: https://portal.azure.com
+# 2. Search for "mystorage7488" (Storage Account)
+# 3. Click on it
+# 4. In the left menu, click "Access keys"
+# 5. Copy the "Connection string" (or Key1 if you prefer)
+# 6. Replace "YOUR_STORAGE_CONNECTION_STRING_HERE" in .env with this value
+#
+# ============================================================================
+# STEP 3: Verify the .env File
+# ============================================================================
+#
+# After adding the keys, your .env should look like:
+#
+# COSMOS_DB_URL=https://expensecosmsodb123.documents.azure.com:443/
+# COSMOS_DB_KEY=<very-long-key-string>
+# COSMOS_DB_NAME=expenseDB
+# CATEGORIES_CONTAINER=category
+# EXPENSES_CONTAINER=expenses
+#
+# AZURE_STORAGE_ACCOUNT=mystorage7488
+# AZURE_STORAGE_CONTAINER=bills
+# AZURE_STORAGE_KEY=DefaultEndpointsProtocol=https;AccountName=mystorage7488;...
+#
+# ============================================================================
+# STEP 4: Restart Backend
+# ============================================================================
+#
+# Once you've added the keys:
+#
+# PowerShell (Windows):
+#   Stop-Process -Name python -Force
+#   cd .\backend
+#   python main.py
+#
+# Or use the built-in start script:
+#   .\start.ps1
+#
+# ============================================================================
+# STEP 5: Test
+# ============================================================================
+#
+# Run in PowerShell:
+#   curl http://localhost:8000/api/health
+#
+# Expected response: {"status": "ok"}
+#
+# Then test in your web app:
+#   1. Create a category
+#   2. Create an expense
+#   3. Upload a file
+#   4. Check Azure Portal > expensecosmsodb123 > Data Explorer
+#      to verify data is there
+#
+# ============================================================================
+
+echo "✅ Ready for manual credential injection!"
